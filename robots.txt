@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lootdealindia.github.io/sitemap.xml
