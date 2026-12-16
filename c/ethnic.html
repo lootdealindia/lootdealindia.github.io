@@ -131,6 +131,8 @@ footer p{margin:0 0 8px}footer a{color:var(--gold)}
 footer h3{margin:0 0 6px;font:800 19px/1.2 "Baloo 2",sans-serif;color:#fff}
 @media(max-width:700px){footer .in{grid-template-columns:1fr}}
 
+.fest{background:linear-gradient(180deg,#fff4e6,#fff 70%);border:1px solid #ffd8a8;border-radius:16px;padding:14px 14px 4px}
+.fest .ph{margin-top:0}.fcat .ci{background:#fff4e6;border-color:#ffb45a}
 .bpl{font-size:13px;font-weight:700;color:#0b5394;margin:-2px 0 2px}
 .bkb{margin-top:8px;background:#e8f1fb;color:#0b3a6b;border-radius:10px;padding:8px 11px;font-size:14px}
 .bko{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
@@ -250,7 +252,7 @@ const grid=$('#grid'),q=$('#q'),x=$('#qx'),side=$('#side'),fb=$('#fbtn'),cnt=$('
  sortSel=$('#sort'),moreB=$('#more'),dlg=$('#pd');
 let ALL=[],LIST=[],shown=0;const PAGE=48;
 const st={};
-function preset(){Object.assign(st,{cat:PRE.cat||'',price:PRE.price||'',off:0,below:false,video:!!PRE.video,drop:!!PRE.drop,rated:!!PRE.rated,bank:!!PRE.bank,saved:false,sort:'top'});
+function preset(){Object.assign(st,{cat:PRE.cat||'',price:PRE.price||'',off:0,below:false,video:!!PRE.video,drop:!!PRE.drop,rated:!!PRE.rated,bank:!!PRE.bank,fs:PRE.fs||'',saved:false,sort:'top'});
  st.stores=new Set(PRE.store?[PRE.store]:[]);st.brands=new Set()}
 preset();
 let shade=null;
@@ -289,13 +291,13 @@ function hit(k,w){const f=[w];if(w.length>3&&w.endsWith('s'))f.push(w.slice(0,-1
  return f.some(x=>k.includes(' '+x)||(SYN[x]||'').split(' ').some(v=>v&&k.includes(' '+v)))}
 function inPrice(p){if(!st.price)return true;const[a,b]=st.price.split('-').map(Number);return p>=a&&p<=b}
 function nFilters(){return (st.cat!==(PRE.cat||'')?1:0)+[...st.stores].filter(x=>x!==PRE.store).length+(PRE.store&&!st.stores.has(PRE.store)?1:0)+st.brands.size
- +(st.price!==(PRE.price||'')?1:0)+(st.off?1:0)+(st.below?1:0)+(st.video!==!!PRE.video?1:0)+(st.drop!==!!PRE.drop?1:0)+(st.rated!==!!PRE.rated?1:0)+(st.bank!==!!PRE.bank?1:0)+(st.saved?1:0)}
+ +(st.price!==(PRE.price||'')?1:0)+(st.off?1:0)+(st.below?1:0)+(st.video!==!!PRE.video?1:0)+(st.drop!==!!PRE.drop?1:0)+(st.rated!==!!PRE.rated?1:0)+(st.bank!==!!PRE.bank?1:0)+(st.fs!==(PRE.fs||'')?1:0)+(st.saved?1:0)}
 function apply(scroll){
  if(!ALL.length)return;
  const ws=words();
  LIST=ALL.filter(d=>ws.every(w=>hit(d.k,w))&&(!st.cat||d.c===st.cat)&&(!st.stores.size||st.stores.has(d.s))&&(!st.brands.size||st.brands.has(d.bl))
   &&inPrice(d.p)&&off(d)>=st.off&&(!st.below||d.us||d.adv==='buy'||d.adv==='good')&&(!st.video||d.vid)&&(!st.drop||d.adv==='buy'||d.adv==='good')
-  &&(!st.rated||(d.r>=4.5&&(d.n||0)>=100))&&(!st.saved||SAVED.has(d.id))&&(!st.bank||d.bp));
+  &&(!st.rated||(d.r>=4.5&&(d.n||0)>=100))&&(!st.saved||SAVED.has(d.id))&&(!st.bank||d.bp)&&(!st.fs||(d.fs||[]).includes(st.fs)));
  const f={off:(a,b)=>off(b)-off(a),low:(a,b)=>a.p-b.p,high:(a,b)=>b.p-a.p,score:(a,b)=>(b.ls||0)-(a.ls||0),top:(a,b)=>a.o-b.o}[st.sort];LIST.sort(f);
  const nf=nFilters(),active=ws.length||nf||st.sort!=='top';
  const hm=$('#home');if(hm){hm.hidden=!!active;if(!active)LIST=LIST.filter(d=>!d.vid)}
