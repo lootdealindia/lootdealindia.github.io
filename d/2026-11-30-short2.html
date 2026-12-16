@@ -129,6 +129,28 @@ footer p{margin:0 0 8px}footer a{color:var(--gold)}
 footer h3{margin:0 0 6px;font:800 19px/1.2 "Baloo 2",sans-serif;color:#fff}
 @media(max-width:700px){footer .in{grid-template-columns:1fr}}
 
+.lsb{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:8px;padding:2px 7px;font-size:12px;font-weight:700}
+.lsb b{color:var(--plum)}
+.sv{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);color:#b7b0c0;font-size:17px;cursor:pointer;line-height:1}
+.sv[aria-pressed=true]{color:var(--crim);border-color:#f3b6c4}
+.savedb{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer;margin-left:auto;white-space:nowrap}
+.savedb i{font-style:normal;margin-left:3px}.savedb[aria-pressed=true]{background:var(--gold);color:var(--plum)}
+.sub .in{gap:10px}.fbtn{margin-left:0}
+@media(max-width:760px){.savedb{font-size:0;padding:6px 9px}.savedb i{font-size:14px}.savedb::first-letter{font-size:15px}}
+.hs{margin-bottom:26px}
+.ph2{margin:8px 0 0}.ph2 a{color:var(--link);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile:hover{border-color:var(--plum2)}.tile b{display:block;font-size:15px}.tile small{color:var(--mute)}
+.adv{border-radius:10px;padding:9px 11px;margin-top:10px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.adv-buy{background:#e3f6ec}.adv-good{background:#e6efff}.adv-wait{background:#fff4d6}.adv-fair,.adv-new{background:var(--tile)}
+.sav{font-size:14px;margin-top:6px;color:#05603a}
+.shr{display:flex;gap:8px;margin:0 0 8px}
+.shr a,.shr button{flex:1;text-align:center;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-size:14px;font-weight:700;cursor:pointer}
+.shr [aria-pressed=true]{color:var(--crim)}
+.lsp{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.lsp small{display:block;color:var(--mute);margin-top:3px}
+footer .in.fl{display:flex;flex-wrap:wrap;gap:6px 14px;padding-top:0;font-size:13px}.fl b{width:100%;color:#fff;margin-top:6px}.fl a{color:#e4d6ee;text-decoration:none}.fl a:hover{color:var(--gold)}
 .pdo{display:inline-block;align-self:flex-start;border:0;background:none;color:var(--link);font-size:13.5px;padding:3px 0;cursor:pointer;text-align:left}
 .pdo:hover{color:var(--crim);text-decoration:underline}
 .phx{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
