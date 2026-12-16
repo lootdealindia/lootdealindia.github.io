@@ -313,7 +313,7 @@ function apply(scroll){
   else if(g==='below')on=st.below;else if(g==='video')on=st.video;else if(g==='bank')on=st.bank;b.setAttribute('aria-pressed',on)});
  const h1=$('#results h1');if(h1){if(!h1.dataset.t)h1.dataset.t=h1.textContent;
   const ci=st.cat&&$('#side input[name=cat][value="'+st.cat+'"]'),cl=ci?ci.closest('label').textContent.replace(/\s*\([\d,]+\)\s*$/,'').trim():'';
-  h1.textContent=st.cat&&st.cat!==(PRE.cat||'')?cl+' deals':(st.stores.size===1&&!PRE.store?[...st.stores][0]+' deals':h1.dataset.t)}
+  h1.textContent=st.cat&&st.cat!==(PRE.cat||'')?cl+(/deals$/i.test(cl)?'':' deals'):(st.stores.size===1&&!PRE.store?[...st.stores][0]+' deals':h1.dataset.t)}
  syncSide();if(scroll)toResults();}
 function more(){const part=LIST.slice(shown,shown+PAGE);grid.insertAdjacentHTML('beforeend',part.map(d=>cardHTML(d,!!d.vid)).join(''));shown+=part.length;
  moreB.hidden=shown>=LIST.length;moreB.textContent='Show more deals ('+(LIST.length-shown).toLocaleString('en-IN')+' left)'}
