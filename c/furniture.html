@@ -415,6 +415,7 @@ fetch(ROOT+'data/deals.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
  if(j.base)BASE=j.base;
  ALL=j.deals.map((d,i)=>{d.o=i;d.bl=(d.b||'').toLowerCase();d.k=' '+(d.t+' '+d.s).toLowerCase().replace(/-/g,'').replace(/[^a-z0-9ऀ-ॿ ]/g,'');BY[d.id]=d;return d});
  brandsFor();apply();showRecent();dlg.addEventListener('close',showRecent);
+ const dq=new URLSearchParams(location.search).get('deal')||(location.hash.indexOf('deal=')>=0?location.hash.split('deal=')[1].slice(0,12):'');if(dq&&BY[dq])openPd(dq);
  if(picks){const v=ALL.filter(d=>d.vid).slice(0,5);if(v.length)picks.querySelector('.picks').innerHTML=v.map(d=>cardHTML(d,true)).join('')}
 }).catch(()=>{moreB.hidden=true});
 }
